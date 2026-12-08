@@ -1,0 +1,14 @@
+{
+  "name": "mr-landrum-science-portal",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Mr. Landrum's Science Class Portal deployed on Cloudflare Pages with D1 and R2 persistence.",
+  "scripts": {
+    "dev": "wrangler pages dev . --d1=DB=landrum_portal_db --r2=UPLOADS=landrum-portal-uploads",
+    "d1:init": "wrangler d1 execute landrum_portal_db --file=./schema.sql",
+    "deploy": "wrangler pages deploy . --project-name=mr-landrum-science-portal"
+  },
+  "devDependencies": {
+    "wrangler": "^3.99.0"
+  }
+}
